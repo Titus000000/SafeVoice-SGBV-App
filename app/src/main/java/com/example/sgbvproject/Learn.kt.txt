@@ -1,0 +1,108 @@
+package com.example.sgbvproject
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.navigation.NavController
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+
+// Data model for articles
+data class LearnArticle(
+    val title: String,
+    val description: String,
+    val category: String,
+    val type: String,
+    val duration: String
+)
+
+@Composable
+fun LearnScreen(navController: NavController) {
+    val articles = listOf(
+        LearnArticle(
+            "Safety Planning: A Step-by-Step Guide",
+            "Create a personalized safety plan to protect yourself and your loved ones.",
+            "Safety Planning",
+            "Article",
+            "7 min"
+        ),
+        LearnArticle(
+            "Bystander Intervention: Safe Ways to Help",
+            "Learn the 5 D's of bystander intervention and how you can safely step in.",
+            "Bystander Tips",
+            "Article",
+            "5 min"
+        ),
+        LearnArticle(
+            "Understanding Your Rights as a Survivor",
+            "Learn about the legal protections and rights available under the Kenyan Constitution.",
+            "Know Your Rights",
+            "Article",
+            "6 min"
+        ),
+        LearnArticle(
+            "Kenya Constitution & SGBV",
+            "Articles 27, 28, 29, 43, and 48 guarantee equality, dignity, freedom from violence, access to health care, and justice.",
+            "Legal Resources",
+            "Article",
+            "8 min"
+        ),
+        LearnArticle(
+            "Where to Get Help in Kenya",
+            "Find support at GVRC, Legal Aid Society, Police SGBV Units, Counseling Centers, and Hotlines.",
+            "Survivor Support",
+            "Article",
+            "6 min"
+        )
+    )
+
+    Column(
+        modifier = Modifier.fillMaxSize().padding(16.dp),
+        verticalArrangement = Arrangement.Top
+    ) {
+        Text("Learn & Educate", style = MaterialTheme.typography.titleLarge)
+        Text("Knowledge is power", style = MaterialTheme.typography.bodyMedium)
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        // Topics row
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+            AssistChip(onClick = {}, label = { Text("Know Your Rights") })
+            AssistChip(onClick = {}, label = { Text("Prevention") })
+            AssistChip(onClick = {}, label = { Text("Survivor Support") })
+            AssistChip(onClick = {}, label = { Text("Bystander Tips") })
+            AssistChip(onClick = {}, label = { Text("Legal Resources") })
+            AssistChip(onClick = {}, label = { Text("Mental Health") })
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        // Articles list
+        LazyColumn {
+            items(articles) { article ->
+                LearnCard(article)
+            }
+        }
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        // Back button
+        Button(onClick = { navController.popBackStack() }) {
+            Text("Back")
+        }
+    }
+}
+
+@Composable
+fun LearnCard(article: LearnArticle) {
+    Card(modifier = Modifier.fillMaxWidth().padding(8.dp)) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text(article.title, style = MaterialTheme.typography.titleMedium)
+            Text(article.description, style = MaterialTheme.typography.bodyMedium)
+            Spacer(modifier = Modifier.height(8.dp))
+            Text("${article.category} • ${article.type} • ${article.duration}", style = MaterialTheme.typography.labelSmall)
+        }
+    }
+}
