@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "714333909536",
+    "firebase_url": "https://jk56-ca964.firebaseio.com",
+    "project_id": "jk56-ca964",
+    "storage_bucket": "jk56-ca964.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:714333909536:android:b8ae1f8c9c15d9f3cc4245",
+        "android_client_info": {
+          "package_name": "com.example.sgbvproject"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCtxG00gD5ln5DHNSkbrBUTeG_0Y4GfgGg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
